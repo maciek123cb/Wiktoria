@@ -1,0 +1,1 @@
+Templates use layout('layout') convention. If layout errors occur, install and use 'express-ejs-layouts' or 'ejs-mate'.

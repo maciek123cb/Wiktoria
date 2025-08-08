@@ -1,0 +1,31 @@
+<% layout('layout') %>
+<h1>Twoje terminy</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Czas (min)</th>
+      <th>Pojemność</th>
+      <th>Rezerwacje</th>
+      <th>Akcje</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (slots.length === 0) { %>
+      <tr><td colspan="5">Brak terminów</td></tr>
+    <% } %>
+    <% slots.forEach(s => { %>
+      <tr>
+        <td><%= dayjs(s.starts_at).format('YYYY-MM-DD HH:mm') %></td>
+        <td><%= s.duration_min %></td>
+        <td><%= s.capacity %></td>
+        <td><%= s.bookings_count %></td>
+        <td>
+          <form method="post" action="/slots/<%= s.id %>?_method=DELETE" onsubmit="return confirm('Usunąć termin?')">
+            <button class="btn btn-danger" type="submit" <% if (s.bookings_count > 0) { %>disabled<% } %>>Usuń</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

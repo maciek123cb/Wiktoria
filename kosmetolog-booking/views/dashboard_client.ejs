@@ -1,0 +1,17 @@
+<% layout('layout') %>
+<h1>Witaj<% if (currentUser && currentUser.name) { %>, <%= currentUser.name %><% } %>!</h1>
+<p>Przejdź do <a href="/book">rezerwacji</a> lub zobacz <a href="/my-bookings">moje rezerwacje</a>.</p>
+
+<h2>Nadchodzące wizyty</h2>
+<ul class="list">
+  <% if (myUpcoming.length === 0) { %>
+    <li>Brak nadchodzących wizyt.</li>
+  <% } %>
+  <% myUpcoming.forEach(b => { %>
+    <li>
+      <strong><%= dayjs(b.starts_at).format('YYYY-MM-DD HH:mm') %></strong>
+      (czas: <%= b.duration_min %> min)
+      <% if (b.notes) { %>- Notatka: <%= b.notes %><% } %>
+    </li>
+  <% }) %>
+</ul>

@@ -1,0 +1,14 @@
+<% layout('layout') %>
+<h1>Dodaj termin</h1>
+<form action="/slots" method="post" class="form">
+  <label>Data i godzina rozpoczęcia
+    <input type="datetime-local" name="starts_at" required />
+  </label>
+  <label>Czas trwania (minuty)
+    <input type="number" name="duration_min" min="15" step="15" value="60" required />
+  </label>
+  <label>Pojemność (liczba miejsc)
+    <input type="number" name="capacity" min="1" value="1" required />
+  </label>
+  <button type="submit" class="btn">Zapisz</button>
+</form>
