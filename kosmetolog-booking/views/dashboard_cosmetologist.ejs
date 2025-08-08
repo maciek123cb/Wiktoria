@@ -1,0 +1,18 @@
+<% layout('layout') %>
+<h1>Panel kosmetologa</h1>
+<p>Liczba utworzonych terminów: <strong><%= totalSlots %></strong></p>
+<p><a class="btn" href="/slots/new">Dodaj nowy termin</a></p>
+
+<h2>Nadchodzące rezerwacje</h2>
+<ul class="list">
+  <% if (upcomingBookings.length === 0) { %>
+    <li>Brak rezerwacji.</li>
+  <% } %>
+  <% upcomingBookings.forEach(b => { %>
+    <li>
+      <strong><%= dayjs(b.starts_at).format('YYYY-MM-DD HH:mm') %></strong>
+      (czas: <%= b.duration_min %> min) - <%= b.client_email %>
+      <% if (b.notes) { %>- Notatka: <%= b.notes %><% } %>
+    </li>
+  <% }) %>
+</ul>

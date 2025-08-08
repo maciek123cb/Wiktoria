@@ -1,0 +1,30 @@
+<% layout('layout') %>
+<h1>Dostępne terminy</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Czas (min)</th>
+      <th>Wolne miejsca</th>
+      <th>Rezerwuj</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (slots.length === 0) { %>
+      <tr><td colspan="4">Brak dostępnych terminów.</td></tr>
+    <% } %>
+    <% slots.forEach(s => { %>
+      <tr>
+        <td><%= dayjs(s.starts_at).format('YYYY-MM-DD HH:mm') %></td>
+        <td><%= s.duration_min %></td>
+        <td><%= s.free_places %></td>
+        <td>
+          <form action="/book/<%= s.id %>" method="post">
+            <input type="text" name="notes" placeholder="Notatka (opcjonalnie)" />
+            <button class="btn" type="submit">Rezerwuj</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

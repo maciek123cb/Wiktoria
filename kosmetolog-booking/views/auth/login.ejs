@@ -1,0 +1,12 @@
+<% layout('layout') %>
+<h1>Logowanie</h1>
+<form action="/login" method="post" class="form">
+  <label>Email
+    <input type="email" name="email" required />
+  </label>
+  <label>Hasło
+    <input type="password" name="password" required />
+  </label>
+  <button type="submit" class="btn">Zaloguj</button>
+</form>
+<p>Nie masz konta? <a href="/register">Zarejestruj się</a></p>

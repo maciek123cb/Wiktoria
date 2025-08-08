@@ -1,0 +1,3 @@
+// This file is intentionally left as a placeholder for future helpers.
+// We are using express-ejs-layouts alternative via res.render wrapper in app, but EJS supports layout('layout') if we use ejs-mate or similar.
+// For simplicity we rely on including a layout via res.render with a layout engine configured. However, to keep current templates working, we will set up a simple middleware in app.js shortly if needed.

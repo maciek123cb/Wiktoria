@@ -1,0 +1,1 @@
+EJS views for the booking app. Layout is defined in views/layout.ejs. Individual pages call layout('layout').

@@ -1,0 +1,25 @@
+<% layout('layout') %>
+<h1>Rezerwacje</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Czas (min)</th>
+      <th>Klient</th>
+      <th>Notatka</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (bookings.length === 0) { %>
+      <tr><td colspan="4">Brak rezerwacji.</td></tr>
+    <% } %>
+    <% bookings.forEach(b => { %>
+      <tr>
+        <td><%= dayjs(b.starts_at).format('YYYY-MM-DD HH:mm') %></td>
+        <td><%= b.duration_min %></td>
+        <td><%= b.client_email %></td>
+        <td><%= b.notes || '-' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
